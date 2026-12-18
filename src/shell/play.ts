@@ -34,3 +34,27 @@ export async function playCurrentRound(): Promise<void> {
   if (t.isFinished) void keepAwake(false);
   go('round');
 }
+
+/** After the last game: break a tie for 1st with Showdown, otherwise show the podium. */
+export function goToResults(): void {
+  const t = session.tournament;
+  go(t && t.tiedForFirst().length > 1 ? 'tiebreak' : 'podium');
+}
+
+/**
+ * Sudden death: only the players tied for 1st play Showdown, re-seated 0..n-1
+ * (so 2 tied players use the 2-player layout). Quitting keeps the shared win.
+ */
+export async function playTieBreak(): Promise<void> {
+  const t = session.tournament;
+  const seats = t?.tiedForFirst() ?? [];
+  if (!t || seats.length < 2) return go('podium');
+  const all = seatPlayers();
+  const players = seats.map((seat, i) => ({ ...all[seat], seat: i, handicap: 0 }));
+  void keepAwake(true);
+  const result = await playGame('showdown', players);
+  void keepAwake(false);
+  if (!result) return go('podium');
+  t.recordTieBreak(seats, result.placements);
+  goToResults();
+}

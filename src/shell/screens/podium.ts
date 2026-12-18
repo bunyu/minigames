@@ -1,3 +1,4 @@
+import './celebration.css';
 import { sfx } from '../../core/audio';
 import { lookOf } from '../../core/profiles';
 import { Tournament } from '../../core/tournament';
@@ -33,15 +34,15 @@ export function podiumScreen(): HTMLElement {
     return h(
       'div',
       { class: `podium-step rank-${s.rank}`, style: `--color:${lookOf(p).colorCss}` },
-      characterEl(lookOf(p), s.rank === 1 ? 120 : 84),
-      h('b', {}, lookOf(p).name),
+      characterEl(lookOf(p), s.rank === 1 ? 120 : 84, s.rank === 1),
+      h('b', {}, t.teams && (s.seat < 2 ? 'A · ' : 'B · '), lookOf(p).name),
       h('div', { class: 'block' }, h('span', { class: 'medal' }, MEDALS[s.rank - 1]), h('span', {}, `${s.total} pts`)),
       h('small', {}, `${s.firsts} win${s.firsts === 1 ? '' : 's'} · +${stars[s.seat]} ⭐`),
     );
   });
 
   const rematch = () => {
-    session.tournament = new Tournament(t.playerCount, t.games, t.doubleLast);
+    session.tournament = new Tournament(t.playerCount, t.games, t.doubleLast, t.teams);
     session.awarded = null;
     void playCurrentRound();
   };
@@ -49,7 +50,9 @@ export function podiumScreen(): HTMLElement {
   return screen(
     null,
     confetti(),
-    h('h1', { class: 'winner' }, `🏆 ${winners.join(' & ')} win${winners.length > 1 ? '' : 's'}!`),
+    h('h1', { class: 'winner' }, t.teams ? (winners.length === 4 ? '🏆 Teams tied!' : `🏆 Team ${standings[0].seat < 2 ? 'A' : 'B'} wins!`) : `🏆 ${winners.join(' & ')} win${winners.length > 1 ? '' : 's'}!`),
+    t.teams && h('b', { class: 'hint' }, `Team A · ${t.teamTotals()[0]} pts   vs   Team B · ${t.teamTotals()[1]} pts`),
+    t.tieBreaksPlayed > 0 && winners.length === (t.teams ? 2 : 1) && h('p', { class: 'hint' }, '⚡ Won the sudden-death Showdown!'),
     h('div', { class: 'podium' }, ...steps),
     h(
       'div',

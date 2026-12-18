@@ -1,7 +1,7 @@
 import { lookOf } from '../../core/profiles';
 import { gameMeta } from '../../games/registry';
 import { go } from '../nav';
-import { playCurrentRound } from '../play';
+import { goToResults, playCurrentRound } from '../play';
 import { seatProfiles, session } from '../state';
 import { characterEl, h, MEDALS, screen } from '../ui';
 
@@ -21,7 +21,7 @@ export function roundScreen(): HTMLElement {
       { class: 'result-row', style: `--color:${lookOf(profiles[seat]).colorCss}` },
       h('span', { class: 'medal' }, MEDALS[last.placements[seat] - 1]),
       characterEl(lookOf(profiles[seat]), 56),
-      h('div', { class: 'grow' }, h('b', {}, lookOf(profiles[seat]).name), h('small', {}, session.lastStats?.[seat] ?? '')),
+      h('div', { class: 'grow' }, h('b', {}, t.teams && (seat < 2 ? "A · " : "B · "), lookOf(profiles[seat]).name), h('small', {}, session.lastStats?.[seat] ?? '')),
       h('span', { class: 'plus' }, `+${last.points[seat]}`),
       h('span', { class: 'total' }, `${totals[seat]} pts`),
     ),
@@ -30,6 +30,7 @@ export function roundScreen(): HTMLElement {
   return screen(
     `${meta.icon} ${meta.title}`,
     h('p', { class: 'hint' }, `Game ${t.rounds.length} of ${t.games.length}${last.doubled ? ' · DOUBLE POINTS!' : ''}`),
+    t.teams && h('b', { class: 'hint' }, `Team A · ${t.teamTotals()[0]} pts   vs   Team B · ${t.teamTotals()[1]} pts`),
     h('div', { class: 'results' }, ...rows),
     h(
       'div',
@@ -41,7 +42,7 @@ export function roundScreen(): HTMLElement {
             { class: 'btn primary big', onclick: () => void playCurrentRound() },
             `Next: ${gameMeta(nextId).icon} ${gameMeta(nextId).title}${t.isLastRound && t.doubleLast ? ' (x2!)' : ''} ▶`,
           )
-        : h('button', { class: 'btn primary big', onclick: () => go('podium') }, '🏆 See the winner!'),
+        : h('button', { class: 'btn primary big', onclick: goToResults }, '🏆 See the winner!'),
     ),
   );
 }

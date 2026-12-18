@@ -11,6 +11,7 @@ export interface Seat {
 /** In-memory state of the current session (not persisted). */
 export const session = {
   seats: [] as Seat[],
+  teams: false,
   playlist: [] as string[],
   tournament: null as Tournament | null,
   lastStats: undefined as string[] | undefined,

@@ -9,11 +9,13 @@ import { playersScreen } from './shell/screens/players';
 import { podiumScreen } from './shell/screens/podium';
 import { roundScreen } from './shell/screens/round';
 import { settingsScreen } from './shell/screens/settings';
+import { tieBreakScreen } from './shell/screens/tiebreak';
 
 registerScreen('home', homeScreen);
 registerScreen('players', playersScreen);
 registerScreen('games', gamesScreen);
 registerScreen('round', roundScreen);
+registerScreen('tiebreak', tieBreakScreen);
 registerScreen('podium', podiumScreen);
 registerScreen('locker', lockerScreen);
 registerScreen('settings', settingsScreen);

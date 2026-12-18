@@ -1,10 +1,10 @@
-export type Slot = 'avatar' | 'hat' | 'glasses' | 'color';
+export type Slot = 'avatar' | 'hat' | 'glasses' | 'color' | 'dance';
 
 export interface Item {
   id: string;
   slot: Slot;
   label: string;
-  /** Emoji for avatar/hat/glasses; CSS hex for colours. */
+  /** Emoji for avatar/hat/glasses/dance (the dance's icon); CSS hex for colours. */
   value: string;
   /** Stars needed to unlock. 0 = free. */
   price: number;
@@ -53,7 +53,14 @@ export const ITEMS: readonly Item[] = [
   { id: 'col-lime', slot: 'color', label: 'Lime', value: '#a7e34b', price: 20 },
   { id: 'col-silver', slot: 'color', label: 'Silver', value: '#c0c7d0', price: 30 },
   { id: 'col-gold', slot: 'color', label: 'Gold', value: '#e9b949', price: 40 },
+  // Victory dances (played on the podium; the id after 'dance-' is the CSS animation, see style.css)
+  { id: 'dance-bounce', slot: 'dance', label: 'Bounce', value: '🦘', price: 0 },
+  { id: 'dance-spin', slot: 'dance', label: 'Spin', value: '🌀', price: 20 },
+  { id: 'dance-flip', slot: 'dance', label: 'Flip', value: '🤸', price: 30 },
+  { id: 'dance-fireworks', slot: 'dance', label: 'Fireworks', value: '🎆', price: 60 },
 ];
+
+export const DEFAULT_DANCE = 'dance-bounce';
 
 const byId = new Map(ITEMS.map((i) => [i.id, i]));
 
@@ -72,4 +79,5 @@ export const SLOT_LABELS: Record<Slot, string> = {
   hat: 'Hat',
   glasses: 'Glasses',
   color: 'Colour',
+  dance: 'Victory dance',
 };

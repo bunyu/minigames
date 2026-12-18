@@ -53,7 +53,7 @@ export function lockerScreen(): HTMLElement {
     );
   };
 
-  const sections = (['avatar', 'hat', 'glasses', 'color'] as Slot[]).map((slot) =>
+  const sections = (['avatar', 'hat', 'glasses', 'color', 'dance'] as Slot[]).map((slot) =>
     h('section', {}, h('h2', {}, SLOT_LABELS[slot]), h('div', { class: 'tiles' }, ...itemsFor(slot).map(tile))),
   );
 
@@ -63,7 +63,7 @@ export function lockerScreen(): HTMLElement {
     h(
       'div',
       { class: 'locker-head card', style: `--color:${look.colorCss}` },
-      characterEl(look, 120),
+      characterEl(look, 120, true),
       h(
         'div',
         { class: 'grow' },

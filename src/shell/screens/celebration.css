@@ -1,0 +1,32 @@
+
+.podium .podium-step {
+  position: relative;
+  isolation: isolate;
+  animation: rise-step .55s backwards;
+}
+.podium .rank-3 { animation-delay: .14s }
+.podium .rank-2 { animation-delay: .28s }
+.podium .rank-1 { animation-delay: .52s }
+.podium .rank-1::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -38px;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#fff49c 0deg 9deg, transparent 9deg 24deg);
+  mask-image: radial-gradient(black 32%, transparent 70%);
+  animation: rays 9s linear infinite;
+  pointer-events: none;
+}
+@keyframes rise-step {
+  from { transform: translateY(60px); opacity: 0 }
+  75% { transform: translateY(-9px) }
+  to { transform: none; opacity: 1 }
+}
+@keyframes rays { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+  .podium .podium-step, .podium .rank-1::before, .podium .char, .screen .winner { animation: none }
+  .screen .confetti { display: none }
+}

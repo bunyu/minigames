@@ -21,16 +21,23 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props = 
   return el;
 }
 
-/** DOM version of a player's character (matches engine/character.ts). */
-export function characterEl(look: Look, size = 64): HTMLElement {
+/** DOM version of a player's character (matches engine/character.ts). `dance` plays their victory dance. */
+export function characterEl(look: Look, size = 64, dance = false): HTMLElement {
+  const sparks =
+    dance && look.dance === 'fireworks'
+      ? h('span', { class: 'sparks' }, ...[0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => h('i', { style: `--a:${a}deg;--c:${SPARK_COLORS[i % SPARK_COLORS.length]}` })))
+      : null;
   return h(
     'div',
-    { class: 'char', style: `--size:${size}px;--color:${look.colorCss}` },
+    { class: `char${dance ? ` dance-${look.dance}` : ''}`, style: `--size:${size}px;--color:${look.colorCss}` },
+    sparks,
     h('span', { class: 'char-avatar' }, look.avatar),
     look.glasses && h('span', { class: 'char-glasses' }, look.glasses),
     look.hat && h('span', { class: 'char-hat' }, look.hat),
   );
 }
+
+const SPARK_COLORS = ['#ef476f', '#ffd166', '#06d6a0', '#4cc9f0', '#9b5de5', '#f77f00'];
 
 export function screen(title: string | null, ...children: Child[]): HTMLElement {
   return h('div', { class: 'screen' }, title && h('h1', {}, title), ...children);

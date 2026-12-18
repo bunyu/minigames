@@ -1,4 +1,4 @@
-import { getItem, itemsFor, type Item } from './items';
+import { DEFAULT_DANCE, getItem, itemsFor, type Item } from './items';
 
 export interface Profile {
   id: string;
@@ -8,6 +8,7 @@ export interface Profile {
   avatar: string; // item id
   hat: string | null; // item id
   glasses: string | null; // item id
+  dance: string; // item id (missing in saves older than v0.2: filled in on load)
   stars: number;
   owned: string[]; // item ids bought with stars
   stats: { tournaments: number; tournamentWins: number; gameWins: number };
@@ -38,6 +39,7 @@ function load(): SaveData {
     if (!raw) return defaults();
     const data = JSON.parse(raw) as SaveData;
     if (data.version !== 1 || !Array.isArray(data.profiles)) return defaults();
+    for (const p of data.profiles) p.dance ??= DEFAULT_DANCE;
     return { ...defaults(), ...data, settings: { ...defaults().settings, ...data.settings } };
   } catch {
     return defaults();
@@ -74,6 +76,7 @@ export function createProfile(taken: Profile[] = []): Profile {
     avatar: (freeAvatars.find((a) => !usedAvatars.has(a.id)) ?? freeAvatars[0]).id,
     hat: null,
     glasses: null,
+    dance: DEFAULT_DANCE,
     stars: 0,
     owned: [],
     stats: { tournaments: 0, tournamentWins: 0, gameWins: 0 },
@@ -116,6 +119,8 @@ export interface Look {
   avatar: string;
   hat: string | null;
   glasses: string | null;
+  /** Victory dance key, e.g. 'spin' (CSS class `dance-spin`). */
+  dance: string;
 }
 
 export function lookOf(p: Profile): Look {
@@ -127,5 +132,6 @@ export function lookOf(p: Profile): Look {
     avatar: getItem(p.avatar).value,
     hat: p.hat ? getItem(p.hat).value : null,
     glasses: p.glasses ? getItem(p.glasses).value : null,
+    dance: (p.dance ?? DEFAULT_DANCE).replace(/^dance-/, ''),
   };
 }

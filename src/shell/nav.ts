@@ -1,4 +1,4 @@
-export type ScreenName = 'home' | 'players' | 'games' | 'round' | 'podium' | 'locker' | 'settings';
+export type ScreenName = 'home' | 'players' | 'games' | 'round' | 'tiebreak' | 'podium' | 'locker' | 'settings';
 
 type Render = () => HTMLElement;
 const screens = new Map<ScreenName, Render>();

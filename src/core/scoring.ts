@@ -29,17 +29,23 @@ export interface Standing {
   total: number;
   firsts: number;
   seconds: number;
+  /** Sudden-death score (higher is better). 0 unless the player was in a tie-break for 1st place. */
+  tieBreak: number;
   /** Final rank, 1 = winner. Players still tied after tie-breaks share a rank. */
   rank: number;
 }
 
-/** Final ranking: total points, then most 1st places, then most 2nd places. */
-export function finalStandings(totals: number[], history: Placements[]): Standing[] {
+/**
+ * Final ranking: total points, then most 1st places, then most 2nd places,
+ * then the sudden-death tie-break score (see `Tournament.recordTieBreak`).
+ */
+export function finalStandings(totals: number[], history: Placements[], tieBreak: number[] = []): Standing[] {
   const rows: Standing[] = totals.map((total, seat) => ({
     seat,
     total,
     firsts: history.filter((p) => p[seat] === 1).length,
     seconds: history.filter((p) => p[seat] === 2).length,
+    tieBreak: tieBreak[seat] ?? 0,
     rank: 0,
   }));
   const better = (a: Standing, b: Standing) =>
@@ -47,7 +53,9 @@ export function finalStandings(totals: number[], history: Placements[]): Standin
       ? a.total > b.total
       : a.firsts !== b.firsts
         ? a.firsts > b.firsts
-        : a.seconds > b.seconds;
+        : a.seconds !== b.seconds
+          ? a.seconds > b.seconds
+          : a.tieBreak > b.tieBreak;
   for (const r of rows) r.rank = 1 + rows.filter((o) => better(o, r)).length;
   return rows.sort((a, b) => a.rank - b.rank || a.seat - b.seat);
 }
