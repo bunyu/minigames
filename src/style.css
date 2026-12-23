@@ -1,18 +1,21 @@
 @import '@fontsource/fredoka/latin-500.css';
 @import '@fontsource/fredoka/latin-700.css';
 
-/* "Sunny playground" theme: sky background, white candy cards, chunky 3D buttons, rounded font. */
+/* "Candy playground" theme: warm pastel sky, drifting clouds, green hills, soft candy cards, chunky 3D buttons, rounded font. */
 :root {
-  --sky-top: #6ec6ff;
-  --sky-bottom: #c7f0ff;
-  --ink: #23305a;
+  --sky-top: #7fd4ff;
+  --sky-bottom: #d9f7ff;
+  --ink: #2b3566;
   --muted: #5b6b94;
-  --card: #ffffff;
-  --accent: #ffcf3f;
-  --accent-dark: #e0a800;
+  --card: #fffdf7;
+  --accent: #ffd166;
+  --accent-dark: #e8a93d;
   --primary: #3ddc84;
-  --primary-dark: #22a861;
-  --radius: 24px;
+  --primary-dark: #1fae62;
+  --candy-pink: #ef476f;
+  --candy-purple: #9b5de5;
+  --candy-blue: #4cc9f0;
+  --radius: 28px;
   --font: 'Fredoka', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
   font-family: var(--font);
   color: var(--ink);
@@ -46,13 +49,17 @@ body {
   inset: 0;
   overflow-y: auto;
   background:
-    radial-gradient(ellipse 140px 50px at 12% 14%, #ffffffcc 60%, transparent 62%),
-    radial-gradient(ellipse 90px 40px at 18% 10%, #ffffffcc 60%, transparent 62%),
-    radial-gradient(ellipse 160px 55px at 86% 22%, #ffffffb0 60%, transparent 62%),
-    radial-gradient(ellipse 100px 42px at 80% 17%, #ffffffb0 60%, transparent 62%),
-    radial-gradient(circle at 50% 120%, #9be15d 0 32%, transparent 32.3%),
+    radial-gradient(ellipse 150px 54px at 12% 14%, #ffffffd9 60%, transparent 62%),
+    radial-gradient(ellipse 96px 42px at 18% 10%, #ffffffd9 60%, transparent 62%),
+    radial-gradient(ellipse 170px 58px at 86% 22%, #ffffffc4 60%, transparent 62%),
+    radial-gradient(ellipse 106px 44px at 80% 17%, #ffffffc4 60%, transparent 62%),
+    radial-gradient(ellipse 120px 44px at 52% 7%, #ffffffb8 60%, transparent 62%),
+    radial-gradient(circle at 18% 118%, #8ede6b 0 30%, transparent 30.3%),
+    radial-gradient(circle at 82% 122%, #6fce57 0 34%, transparent 34.3%),
     linear-gradient(var(--sky-top), var(--sky-bottom));
   background-attachment: fixed;
+  background-size: 140% 100%, 140% 100%, 160% 100%, 160% 100%, 180% 100%, 100% 100%, 100% 100%, 100% 100%;
+  animation: cloud-drift 70s ease-in-out infinite alternate;
   padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
 }
@@ -85,6 +92,27 @@ body {
   flex-direction: column;
   gap: 16px;
   min-height: 100%;
+}
+
+@keyframes cloud-drift {
+  from {
+    background-position: 0% 0, 0% 0, 100% 0, 100% 0, 50% 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 6% 0, 6% 0, 94% 0, 94% 0, 56% 0, 0 0, 0 0, 0 0;
+  }
+}
+
+/* Screens bounce in gently, like jelly. */
+.screen {
+  animation: screen-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
 }
 
 h1 {
@@ -138,17 +166,26 @@ small {
   background: #fff;
   border: none;
   border-radius: 999px;
-  padding: 12px 26px;
+  padding: 14px 28px;
+  min-height: 56px;
   cursor: pointer;
-  box-shadow: 0 6px 0 #c9d6ea;
+  box-shadow:
+    0 6px 0 #c9d6ea,
+    0 12px 18px #2b356622;
   transition:
     transform 0.08s,
     box-shadow 0.08s;
 }
 
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+}
+
 .btn:active:not(:disabled) {
-  transform: translateY(5px);
-  box-shadow: 0 1px 0 #c9d6ea;
+  transform: translateY(5px) scale(0.98);
+  box-shadow:
+    0 1px 0 #c9d6ea,
+    0 4px 8px #2b356622;
 }
 
 .btn:disabled {
@@ -167,8 +204,9 @@ small {
 }
 
 .btn.big {
-  font-size: 28px;
-  padding: 16px 38px;
+  font-size: 30px;
+  padding: 18px 42px;
+  min-height: 72px;
 }
 
 .btn.small {
@@ -195,8 +233,10 @@ small {
   background: var(--card);
   border-radius: var(--radius);
   padding: 16px;
-  border: 5px solid var(--color, #e3ecf7);
-  box-shadow: 0 8px 0 #0000001a;
+  border: 5px solid var(--color, #ffe9c9);
+  box-shadow:
+    0 8px 0 #00000014,
+    0 18px 28px #2b35661f;
 }
 
 .footer {
@@ -220,6 +260,86 @@ small {
 .logo span {
   font-size: 90px;
   animation: bob 2s ease-in-out infinite;
+}
+
+.logo h1 {
+  font-size: clamp(44px, 7vw, 76px);
+  margin: 0;
+}
+
+.logo h1 .letter {
+  display: inline-block;
+  animation: letter-bounce 1.8s ease-in-out infinite;
+  text-shadow:
+    0 4px 0 #00000022,
+    0 7px 14px #2b356633;
+}
+
+@keyframes letter-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+.mascots {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.mascots .char {
+  animation: mascot-hop 1.5s ease-in-out infinite;
+}
+
+.mascots .char:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.mascots .char:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.mascots .char:nth-child(4) {
+  animation-delay: 0.54s;
+}
+
+@keyframes mascot-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  35% {
+    transform: translateY(-16px) scale(0.96, 1.06) rotate(-3deg);
+  }
+  55% {
+    transform: translateY(0) scale(1.07, 0.92);
+  }
+  70% {
+    transform: translateY(-5px) scale(1, 1);
+  }
+}
+
+.stars-row {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 10px;
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
 }
 
 .subtitle {
@@ -269,9 +389,13 @@ small {
   height: var(--size);
   flex: none;
   border-radius: 50%;
-  background: var(--color, #ccc);
+  background:
+    radial-gradient(circle at 32% 26%, #ffffff66 0 22%, transparent 42%),
+    linear-gradient(160deg, color-mix(in srgb, var(--color, #ccc) 72%, #fff), var(--color, #ccc) 62%);
   border: calc(var(--size) * 0.07) solid #fff;
-  box-shadow: 0 calc(var(--size) * 0.06) 0 #00000026;
+  box-shadow:
+    0 calc(var(--size) * 0.06) 0 #0000001f,
+    0 calc(var(--size) * 0.16) calc(var(--size) * 0.2) #2b356633;
   display: grid;
   place-items: center;
   margin-top: calc(var(--size) * 0.25);
@@ -450,6 +574,16 @@ small {
 
 .game-card:disabled {
   opacity: 0.4;
+}
+
+.game-card {
+  transition:
+    transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.15s;
+}
+
+.game-card:hover:not(:disabled) {
+  transform: translateY(-4px) rotate(-0.6deg) scale(1.03);
 }
 
 .game-card:active:not(:disabled) {
@@ -839,4 +973,15 @@ section h2 {
   max-width: 320px;
   height: 28px;
   accent-color: var(--primary);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01s !important;
+  }
 }
